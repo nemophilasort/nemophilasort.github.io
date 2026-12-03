@@ -1,5 +1,28 @@
 [
   {
+    "id": "gozo",
+    "title": "GOZO",
+    "year": 2026,
+    "cover": "img/albums/gozo.jpg",
+    "songs": [
+      {
+        "title": "開花宣言 - KAIKASENGEN"
+      },
+      {
+        "title": "VS EGO:"
+      },
+      {
+        "title": "Oblivious"
+      },
+      {
+        "title": "namas"
+      },
+      {
+        "title": "PUMP IT UP!"
+      }
+    ]
+  },
+  {
     "id": "oiran",
     "title": "OIRAN",
     "year": 2020,
