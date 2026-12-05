@@ -6,7 +6,7 @@ Want to create your own sorter? See the template at https://github.com/mstie/ban
 
 # Adding Albums and Songs
 
-The easiest way is the in-browser **Catalog Editor** at https://127.0.0.1:8000/editor.html (must start web server first, see [Testing Locally](../.github/CONTRIBUTING.md#testing-locally)). 
+The easiest way is the in-browser **Catalog Editor** at https://127.0.0.1:8000/editor.html (must start web server first, see [Testing Locally](../.github/CONTRIBUTING.md#testing-locally)).
 It loads the current catalog, lets you add and edit albums and songs in a form, and produces a fresh `songlist.json` you upload back to this repo.
 
 Steps:

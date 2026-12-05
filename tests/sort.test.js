@@ -37,53 +37,26 @@ test("single item is done immediately, ranked 1", () => {
 });
 
 test("two items, left wins", () => {
-  const sort = runSort(
-    [
-      item("A"),
-      item("B"),
-    ],
-    () => -1,
-  );
+  const sort = runSort([item("A"), item("B")], () => -1);
   assert.deepEqual(
     sort.results().map((r) => `${r.rank}:${r.item.id}`),
-    [
-      "1:A",
-      "2:B",
-    ],
+    ["1:A", "2:B"],
   );
 });
 
 test("two items, right wins", () => {
-  const sort = runSort(
-    [
-      item("A"),
-      item("B"),
-    ],
-    () => 1,
-  );
+  const sort = runSort([item("A"), item("B")], () => 1);
   assert.deepEqual(
     sort.results().map((r) => `${r.rank}:${r.item.id}`),
-    [
-      "1:B",
-      "2:A",
-    ],
+    ["1:B", "2:A"],
   );
 });
 
 test("two items, tie produces shared rank 1", () => {
-  const sort = runSort(
-    [
-      item("A"),
-      item("B"),
-    ],
-    () => 0,
-  );
+  const sort = runSort([item("A"), item("B")], () => 0);
   assert.deepEqual(
     sort.results().map((r) => `${r.rank}:${r.item.id}`),
-    [
-      "1:A",
-      "1:B",
-    ],
+    ["1:A", "1:B"],
   );
 });
 
@@ -230,10 +203,7 @@ test("tie auto-consume: tied chain on the winning side flows without re-asking",
 // ───────── Undo ─────────
 
 test("undo returns false when there is no history", () => {
-  const sort = new SongSort([
-    item("A"),
-    item("B"),
-  ]);
+  const sort = new SongSort([item("A"), item("B")]);
   assert.equal(sort.undo(), false);
 });
 
@@ -288,26 +258,17 @@ test("undo all the way back to the start", () => {
 });
 
 test("undo then re-choose yields a different outcome", () => {
-  const sort = new SongSort([
-    item("A"),
-    item("B"),
-  ]);
+  const sort = new SongSort([item("A"), item("B")]);
   sort.choose(-1);
   assert.deepEqual(
     sort.results().map((r) => r.item.id),
-    [
-      "A",
-      "B",
-    ],
+    ["A", "B"],
   );
   sort.undo();
   sort.choose(1);
   assert.deepEqual(
     sort.results().map((r) => r.item.id),
-    [
-      "B",
-      "A",
-    ],
+    ["B", "A"],
   );
 });
 
@@ -423,10 +384,7 @@ test("all-tie sort: progress climbs past the comparison-only ceiling before comp
       maxBeforeDone = Math.max(maxBeforeDone, sort.progress());
     }
   }
-  assert.ok(
-    maxBeforeDone >= 50,
-    `expected progress to climb past 50% before final click; saw max ${maxBeforeDone}%`,
-  );
+  assert.ok(maxBeforeDone >= 50, `expected progress to climb past 50% before final click; saw max ${maxBeforeDone}%`);
 });
 
 test("expectedComparisons matches recurrence T(n) = T(ceil(n/2)) + T(floor(n/2)) + (n - 1)", () => {
